@@ -795,18 +795,18 @@ window.FitAccount.whenReady(function () {
         <details class="how"><summary>Scheda di oggi <span>sul polso</span></summary>
           <p class="small">Mostra l'allenamento del giorno con serie, recuperi e cosa hai già fatto.</p>
           ${urlBox('Indirizzo', wUrl('oggi'))}
-          ${step([newSc, 'Aggiungi l\'azione <b>Ottieni contenuti dell\'URL</b> e incolla l\'indirizzo.', 'Aggiungi l\'azione <b>Mostra risultato</b>.', 'Tocca il nome in alto e chiamalo <b>Scheda di oggi</b>.', watchOn])}</details>
+          ${step([newSc, 'Aggiungi l\'azione <b>Ottieni contenuti dell\'URL</b> e incolla l\'indirizzo.', 'Aggiungi l\'azione <b>Mostra avviso</b> e al posto del testo inserisci la variabile <b>Contenuti dell’URL</b>.', 'Tocca il nome in alto e chiamalo <b>Scheda di oggi</b>.', watchOn])}</details>
         <details class="how"><summary>Prossimo esercizio <span>con Fatto e recupero</span></summary>
           <p class="small">Ti dice l'esercizio da fare. Con <b>Fatto ✓</b> lo segni anche in starfit+, con <b>Recupero</b> parte il timer giusto sull'orologio.</p>
           ${urlBox('Prossimo', wUrl('prossimo'))}${urlBox('Fatto', wUrl('fatto'))}${urlBox('Recupero', wUrl('recupero'))}
-          ${step([newSc, '<b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Prossimo</b>.', '<b>Scegli dal menu</b>: nella domanda inserisci la variabile <b>Contenuti dell\'URL</b>. Opzioni: <b>Fatto ✓</b>, <b>Recupero</b>, <b>Chiudi</b>.', 'Sotto <b>Fatto ✓</b>: <b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Fatto</b>, poi <b>Mostra risultato</b>.', 'Sotto <b>Recupero</b>: <b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Recupero</b>, poi <b>Avvia timer</b> e come durata inserisci <b>Contenuti dell\'URL</b> in <b>secondi</b>.', 'Chiamalo <b>Prossimo esercizio</b>. ' + watchOn])}
+          ${step([newSc, '<b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Prossimo</b>.', '<b>Scegli dal menu</b>: nella domanda inserisci la variabile <b>Contenuti dell\'URL</b>. Opzioni: <b>Fatto ✓</b>, <b>Recupero</b>, <b>Chiudi</b>.', 'Sotto <b>Fatto ✓</b>: <b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Fatto</b>, poi <b>Mostra avviso</b> e al posto del testo inserisci la variabile <b>Contenuti dell’URL</b>.', 'Sotto <b>Recupero</b>: <b>Ottieni contenuti dell\'URL</b> con l\'indirizzo <b>Recupero</b>, poi <b>Avvia timer</b> e come durata inserisci <b>Contenuti dell\'URL</b> in <b>secondi</b>.', 'Chiamalo <b>Prossimo esercizio</b>. ' + watchOn])}
           <p class="small">Poi basta dire: <b>«Ehi Siri, prossimo esercizio»</b>.</p></details>
         <details class="how"><summary>Recupero veloce <span>senza codice</span></summary>
           ${step([newSc, '<b>Scegli dal menu</b> con le opzioni <b>60″</b>, <b>90″</b>, <b>2′</b>, <b>3′</b>.', 'Sotto ogni opzione aggiungi <b>Avvia timer</b> con 60, 90, 120 o 180 secondi.', 'Chiamalo <b>Recupero</b>. ' + watchOn])}
           <p class="small">Senza creare niente: <b>«Ehi Siri, timer 90 secondi»</b> dall'orologio.</p></details>
         <details class="how"><summary>Segna il peso <span>dal polso</span></summary>
           ${urlBox('Indirizzo', wUrl('peso', '&kg='))}
-          ${step([newSc, '<b>Richiedi input</b>: tipo <b>Numero</b>, domanda «Peso di oggi (kg)».', '<b>Ottieni contenuti dell\'URL</b>: incolla l\'indirizzo e subito dopo <b>kg=</b> inserisci la variabile <b>Input fornito</b>.', '<b>Mostra risultato</b>.', 'Chiamalo <b>Segna peso</b>. ' + watchOn])}
+          ${step([newSc, '<b>Richiedi input</b>: tipo <b>Numero</b>, domanda «Peso di oggi (kg)».', '<b>Ottieni contenuti dell\'URL</b>: incolla l\'indirizzo e subito dopo <b>kg=</b> inserisci la variabile <b>Input fornito</b>.', '<b>Mostra avviso</b> e al posto del testo inserisci la variabile <b>Contenuti dell’URL</b>.', 'Chiamalo <b>Segna peso</b>. ' + watchOn])}
           <p class="small">Il peso compare nel diario del peso, con la differenza rispetto a 7 giorni fa.</p></details>
         <details class="how"><summary>Dati del Watch in starfit+ <span>automatico ogni sera</span></summary>
           <p class="small">Ogni sera porta qui calorie attive, minuti di esercizio, passi e battito a riposo della giornata: li trovi nel diario dell'allenamento e nella pagina Pasti.</p>
