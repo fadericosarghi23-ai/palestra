@@ -1,7 +1,7 @@
 /* starfit+ — service worker: l'app funziona anche senza rete.
    Attivo solo su HTTPS (o localhost): su http://192.168... il browser non lo avvia. */
 // La versione cambia da sola: node tools/sw-version.mjs (calcolata dai file dell'app). Prima del push viene controllata.
-const VERSION = 'fit-ba722f9a20';
+const VERSION = 'fit-a8b46b7f9e';
 const SHELL = ['./', './index.html', './splash-1170x2532.png', './anim.js', './anim-extra.js', './data.js', './videos.js', './timer.js', './food.js', './library.js', './account.js', './app.js', './progress.js', './body.js', './daily.js', './foodplus.js', './season.js', './news.js', './streak.js',
   './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const RUNTIME = 'fit-runtime-v1';

@@ -70,5 +70,9 @@ window.FitVideos = {
   "leg-extension-monopodalica": { id: "82IuSLk5zNc", ch: "PureGym" },
   "adduttori-alla-macchina": { id: "bzMYlffkkiE", ch: "Luigi Colbax - FIT OVER50", it: true },
   "circonduzioni-spalle": { id: "Rf8nWdws-dk", ch: "Pierluigi de nigris", it: true },
-  "wall-slide": { id: "OvkpL_jY5mU", ch: "Luca Grisendi Personal Trainer Online", it: true }
+  "wall-slide": { id: "OvkpL_jY5mU", ch: "Luca Grisendi Personal Trainer Online", it: true },
+  "panca-inclinata-manubri": { id: "LLgGmxfIk20", ch: "Leonardo Bonomo", it: true },
+  "curl-manubri-alternati": { id: "kF4xsXMIEvg", ch: "Gym Studio Health Club", it: true },
+  "pushdown-con-corda": { id: "siRZgBfr9Ok", ch: "Gym Studio Health Club", it: true },
+  "dip-parallele": { id: "0n6EokNHp9A", ch: "Simone Chiozzi - Team Chiozzi", it: true }
 };

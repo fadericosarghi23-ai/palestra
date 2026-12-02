@@ -360,4 +360,22 @@
       return J;
     }
   });
+  /* ===== Curl con manubri (laterale): in piedi, gomiti fermi ai fianchi, il manubrio sale alla spalla ===== */
+  ANIM['curl-manubri-alternati'] = {
+    props: [{ k: 'db', at: 'haN' }, { k: 'db', at: 'haF' }],
+    frames: [
+      a(178, [-2, 6], [-4, 4], [3, -1, 85], [-3, 1, 85], 'anN', [118, 196], { hold: 0.3, d: 0.9 }),
+      a(178, [-2, 156], [-4, 154], [3, -1, 85], [-3, 1, 85], 'anN', [118, 196], { hold: 0.3, d: 1.3 })]
+  };
+
+  /* ===== Dip alle parallele (laterale): mani ferme sulla sbarra, si scende piegando i gomiti all'indietro ===== */
+  ANIM['dip-parallele'] = {
+    props: [
+      { k: 'line', x1: 96, y1: 98, x2: 150, y2: 98, w: 6 },  // parallela
+      { k: 'line', x1: 140, y1: 98, x2: 140, y2: 200, w: 5 }  // montante
+    ],
+    frames: [
+      a(172, [8, 2], [4, 0], [20, -75, -20], [14, -85, -20], 'haN', [122, 96], { hold: 0.35, d: 1.4 }),
+      a(158, [-62, 8], [-64, 6], [30, -75, -20], [24, -85, -20], 'haN', [122, 96], { hold: 0.3, d: 1.0 })]
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
