@@ -47,9 +47,25 @@ window.FitAccount.whenReady(function () {
   /* Scheda: quella di base, con le modifiche fatte dall'utente per ogni giorno.
      Ogni esercizio ha un uid stabile: serve per ricordare serie e "Fatto". */
   const BASE_DAYS = DAYS_SRC.map(d => { const pk = d.pk || d.id; return Object.assign({}, d, { pk, items: (d.items || []).map((it, i) => Object.assign({ uid: pk + ':' + i }, it)) }); });
+  /* Novità del coach anche nelle schede modificate: gli esercizi della scheda base con "since"
+     si aggiungono in fondo (se non li hai tolti tu) e quelli cambiati prendono serie e note nuove una volta sola. */
   function days() {
-    const plan = store.get('plan', {});
-    return BASE_DAYS.map(d => plan[d.pk] ? Object.assign({}, d, { items: plan[d.pk], custom: true }) : d);
+    const plan = store.get('plan', {}), gone = store.get('plan-gone', {});
+    return BASE_DAYS.map(d => {
+      const own = plan[d.pk];
+      if (!Array.isArray(own)) return d;
+      const base = {}; d.items.forEach(it => { base[it.uid] = it; });
+      const items = own.map(it => {
+        const b = base[it.uid];
+        if (!b || !b.since || it.since === b.since || it.ex !== b.ex) return it;
+        const o = Object.assign({}, it, { since: b.since });
+        ['s', 'hold', 'note', 'r', 'per'].forEach(k => { if (b[k] != null) o[k] = b[k]; else delete o[k]; });
+        return o;
+      });
+      const have = new Set(own.map(it => it.uid)), off = new Set(gone[d.pk] || []);
+      d.items.forEach(it => { if (it.since && !have.has(it.uid) && !off.has(it.uid)) items.push(it); });
+      return Object.assign({}, d, { items, custom: true });
+    });
   }
   const dayById = id => days().find(d => d.id === id);
   function findItem(uid) { for (const d of days()) for (const it of d.items) if (it.uid === uid) return it; return null; }
@@ -1295,6 +1311,8 @@ window.FitAccount.whenReady(function () {
       if (b.dataset.ed === 'down' && i < items.length - 1) [items[i + 1], items[i]] = [items[i], items[i + 1]];
       if (b.dataset.ed === 'del') {
         if (b.dataset.confirm !== '1') { b.dataset.confirm = '1'; b.textContent = 'Conferma'; b.classList.add('arm'); setTimeout(() => { if (b.isConnected) { b.dataset.confirm = ''; b.textContent = 'Rimuovi'; b.classList.remove('arm'); } }, 3500); return true; }
+        const g = store.get('plan-gone', {}), gu = items[i] && items[i].uid; // tolto da te: non torna con le novità del coach
+        if (gu) { g[d.pk] = (g[d.pk] || []).filter(x => x !== gu).concat(gu); store.set('plan-gone', g); }
         items.splice(i, 1);
       }
       buzz(); saveItems(d.pk, items); route(true); return true;
@@ -1314,7 +1332,7 @@ window.FitAccount.whenReady(function () {
     const rs = e.target.closest('#ed-reset');
     if (rs) {
       if (rs.dataset.confirm !== '1') { rs.dataset.confirm = '1'; rs.textContent = 'Tocca di nuovo per ripristinare'; setTimeout(() => { if (rs.isConnected) { rs.dataset.confirm = ''; rs.textContent = 'Ripristina la scheda originale'; } }, 4000); return true; }
-      const plan = store.get('plan', {}); delete plan[dayById(editing).pk]; store.set('plan', plan); route(true); return true;
+      const pk = dayById(editing).pk, plan = store.get('plan', {}), g = store.get('plan-gone', {}); delete plan[pk]; delete g[pk]; store.set('plan', plan); store.set('plan-gone', g); route(true); return true;
     }
     return false;
   }

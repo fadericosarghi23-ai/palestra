@@ -316,7 +316,7 @@ window.FitData = (function () {
         { b: "main", ex: "pallof", s: "3 × 10", per: "per lato", r: "60″", note: "Il core che non si fa spostare" },
         { b: "main", ex: "farmer", s: "3 × 30 m", r: "90″" },
         { b: "main", ex: "copen", s: "3 × 20″", per: "per lato", r: "60″", hold: 20 },
-        { b: "end", ex: "bike", s: "5–10′", hold: 600, note: "Defaticamento leggero" }
+        { b: "end", ex: "bike", s: "5–10′", hold: 600, note: "Defaticamento leggero", since: 2 }
       ] },
     { id: "mar", d: "Martedì", md: "MD-5", type: "field", label: "Campo", title: "Allenamento con la squadra" },
     { id: "mer", d: "Mercoledì", md: "MD-4", type: "gym", label: "Palestra B", title: "Gambe, potenza e braccia", dur: "75–85′",
@@ -331,9 +331,9 @@ window.FitData = (function () {
         { b: "main", ex: "nordic", s: "3 × 4–6", r: "2′", note: "Non saltarlo mai" },
         { b: "main", ex: "calf", s: "3 × 12", per: "per gamba", r: "60″" },
         { b: "main", ex: "deadbug", s: "3 × 8", per: "per lato", r: "45″" },
-        { b: "main", ex: "alzate-laterali-manubri", s: "3 × 12–15", r: "60″", note: "Leggero e controllato" },
-        { b: "main", ex: "curl-manubri-alternati", s: "3 × 10–12", r: "60″" },
-        { b: "main", ex: "pushdown-con-corda", s: "3 × 10–12", r: "60″" }
+        { b: "main", ex: "alzate-laterali-manubri", s: "3 × 12–15", r: "60″", note: "Leggero e controllato", since: 2 },
+        { b: "main", ex: "curl-manubri-alternati", s: "3 × 10–12", r: "60″", since: 2 },
+        { b: "main", ex: "pushdown-con-corda", s: "3 × 10–12", r: "60″", since: 2 }
       ] },
     { id: "gio", d: "Giovedì", md: "MD-3", type: "field", label: "Campo", title: "Allenamento con la squadra" },
     { id: "ven", d: "Venerdì", md: "MD-2", type: "gym", label: "Palestra C", title: "Velocità e parte alta", dur: "65–75′",
@@ -346,10 +346,10 @@ window.FitData = (function () {
         { b: "main", ex: "cablechop", s: "3 × 6", per: "per lato", r: "60″", note: "Rotazione esplosiva per i contrasti" },
         { b: "main", ex: "walldrive", s: "5 × 3 cambi", r: "60″", note: "Quando puoi andare al campo, sostituiscile con partenze sui 10–20 m" },
         { b: "main", ex: "slrdl", s: "3 × 6", per: "per lato", r: "60″", note: "Leggero e controllato" },
-        { b: "main", ex: "panca-inclinata-manubri", s: "3 × 8–12", r: "90″" },
-        { b: "main", ex: "latpull", s: "3 × 8–12", r: "90″" },
-        { b: "main", ex: "dip-parallele", s: "3 × 8–12", r: "90″", note: "Anche zavorrati. Se non ci sono le parallele: piegamenti zavorrati" },
-        { b: "main", ex: "alzate-laterali-manubri", s: "3 × 12–15", r: "60″", note: "Leggero e controllato" }
+        { b: "main", ex: "panca-inclinata-manubri", s: "3 × 8–12", r: "90″", since: 2 },
+        { b: "main", ex: "latpull", s: "3 × 8–12", r: "90″", since: 2 },
+        { b: "main", ex: "dip-parallele", s: "3 × 8–12", r: "90″", note: "Anche zavorrati. Se non ci sono le parallele: piegamenti zavorrati", since: 2 },
+        { b: "main", ex: "alzate-laterali-manubri", s: "3 × 12–15", r: "60″", note: "Leggero e controllato", since: 2 }
       ] },
     { id: "sab", d: "Sabato", md: "MD-1", type: "act", label: "Attivazione", title: "Attivazione pre-partita", dur: "25–30′",
       goal: "Arrivi alla partita frizzante. Niente fatica e niente pesi: muoviti, accendi i muscoli e vai a casa.",
@@ -397,7 +397,7 @@ window.FitData = (function () {
         { b: "main", ex: "landmine", s: "3 × 8", per: "per braccio", r: "90″", note: "Simula la spinta nel contrasto" },
         { b: "main", ex: "pallof", s: "3 × 10", per: "per lato", r: "60″", note: "Il core che non si fa spostare" },
         { b: "main", ex: "copen", s: "3 × 20″", per: "per lato", r: "60″", hold: 20 },
-        { b: "end", ex: "bike", s: "5–10′", hold: 600, note: "Defaticamento leggero" }
+        { b: "end", ex: "bike", s: "5–10′", hold: 600, note: "Defaticamento leggero", since: 2 }
       ] },
     Object.assign({}, DAYS[1], { md: "MD-4" }),
     Object.assign({}, DAYS[2], { md: "MD-3", goal: "Tre giorni alla partita: è l'ultimo giorno utile per le gambe pesanti. Qui costruisci la spinta che ti fa partire come un missile." }),
